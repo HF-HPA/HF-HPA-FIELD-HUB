@@ -483,101 +483,12 @@
     .modal .fld .val{ color:var(--text); font-size:.86rem; margin-top:2px; }
     .modal-actions{ display:flex; gap:8px; justify-content:flex-end; margin-top:18px; }
 
-    /* ---------- Sprout Bot ---------- */
-    .sprout-fab{
-      position:fixed; right:14px; bottom:calc(80px + var(--safe-bottom)); z-index:9500;
-      width:54px; height:54px; border-radius:50%; border:none; cursor:pointer;
-      background:linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow:0 12px 28px rgba(61,169,252,.5); font-size:1.45rem;
-      display:flex; align-items:center; justify-content:center; transition:transform var(--t);
-    }
-    .sprout-fab:hover{ transform:scale(1.06); }
-    .sprout-fab:focus-visible{ outline:3px solid #fff; outline-offset:3px; }
-
-    .sprout-panel{
-      position:fixed; right:16px; bottom:calc(16px + var(--safe-bottom)); z-index:9600;
-      width:min(380px, calc(100vw - 24px)); height:min(560px, calc(100vh - 36px));
-      display:none; flex-direction:column; overflow:hidden;
-      background:linear-gradient(180deg, var(--panel-2), var(--panel));
-      border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow-lg);
-    }
-    .sprout-panel.show{ display:flex; }
-    .sprout-head{ display:flex; align-items:center; gap:11px; padding:14px 16px; border-bottom:1px solid var(--line);
-      background:linear-gradient(135deg, rgba(127,216,106,.22), rgba(61,169,252,.14)); }
-    .sprout-head .avatar{ width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-      background:linear-gradient(135deg, var(--accent), var(--accent-2)); font-size:1.15rem; }
-    .sprout-head .who{ flex:1; }
-    .sprout-head .who .name{ color:var(--heading); font-weight:700; font-size:.95rem; }
-    .sprout-head .who .status{ color:var(--muted); font-size:.74rem; }
-    .sprout-head button{ border:none; background:transparent; color:var(--muted); cursor:pointer; font-size:1.3rem; line-height:1;
-      width:30px; height:30px; border-radius:8px; transition:color var(--t), background var(--t); }
-    .sprout-head button:hover{ color:var(--heading); background:rgba(61,169,252,.12); }
-
-    .sprout-log{ flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; }
-    .msg{ max-width:85%; padding:10px 13px; border-radius:14px; font-size:.86rem; line-height:1.45; white-space:pre-wrap; word-wrap:break-word; }
-    .msg.bot{ align-self:flex-start; background:var(--panel-raised); border:1px solid var(--line); border-bottom-left-radius:4px; color:var(--text); }
-    .msg.user{ align-self:flex-end; background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#06203a; border-bottom-right-radius:4px; font-weight:500; }
-    .msg.bot a{ color:var(--accent); }
-    .chips{ display:flex; flex-wrap:wrap; gap:7px; padding:0 14px 12px; }
-    .chips button{ font-size:.76rem; padding:6px 11px; border-radius:var(--radius-pill); border:1px solid var(--line);
-      background:var(--panel-2); color:var(--text); cursor:pointer; font-family:inherit; transition:all var(--t); }
-    .chips button:hover{ border-color:var(--accent-line); color:var(--accent); }
-    .sprout-input{ display:flex; gap:8px; padding:12px 14px; border-top:1px solid var(--line); }
-    .sprout-input input{ flex:1; }
-    .sprout-input button{ flex:0 0 auto; padding:10px 14px; }
-
-    /* ---------- Social hub ---------- */
-    .hub-panel{ height:min(600px, calc(100vh - 36px)); }
-    .hub-badge{ position:absolute; top:-2px; right:-2px; min-width:18px; height:18px; padding:0 5px;
-      border-radius:9px; background:var(--bad); color:#fff; font-size:.66rem; font-weight:800;
-      display:flex; align-items:center; justify-content:center; border:2px solid var(--bg); }
-    .hub-tabs{ display:flex; gap:2px; padding:6px 8px; border-bottom:1px solid var(--line); }
-    .hub-tab{ flex:1; padding:8px 4px; border:none; background:transparent; color:var(--muted);
-      cursor:pointer; font-family:inherit; font-size:.78rem; font-weight:600; border-radius:8px;
-      transition:color var(--t), background var(--t); white-space:nowrap; }
-    .hub-tab:hover{ color:var(--heading); }
-    .hub-tab.active{ color:#06203a; background:linear-gradient(135deg, var(--accent), var(--accent-2)); }
-    .hub-view{ flex:1; display:flex; flex-direction:column; overflow:hidden; }
-    .hub-view.hidden{ display:none; }
-    .hub-log{ flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; }
-    .hub-input{ display:flex; gap:8px; padding:12px 14px; border-top:1px solid var(--line); }
-    .hub-input input{ flex:1; }
-    .hub-input button{ flex:0 0 auto; padding:10px 14px; }
-
-    .cmsg{ max-width:88%; display:flex; flex-direction:column; gap:2px; }
-    .cmsg.mine{ align-self:flex-end; align-items:flex-end; }
-    .cmsg .who{ font-size:.7rem; color:var(--muted); font-weight:700; padding:0 4px; }
-    .cmsg .bub{ padding:9px 12px; border-radius:14px; font-size:.86rem; line-height:1.45; word-wrap:break-word;
-      background:var(--panel-raised); border:1px solid var(--line); color:var(--text); border-bottom-left-radius:4px; }
-    .cmsg.mine .bub{ background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#06203a; border:none; border-bottom-right-radius:4px; border-bottom-left-radius:14px; }
-    .cmsg .when{ font-size:.64rem; color:var(--faint); padding:0 4px; }
-    .feed-item{ display:flex; gap:10px; padding:10px 11px; background:var(--panel-2); border:1px solid var(--line); border-radius:12px; }
-    .feed-item .dot{ flex:0 0 auto; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; border:2px solid rgba(255,255,255,.7); }
-    .feed-item .body{ flex:1; min-width:0; }
-    .feed-item .body .top{ font-size:.82rem; color:var(--heading); font-weight:700; }
-    .feed-item .body .txt{ font-size:.85rem; color:var(--text); margin-top:1px; word-wrap:break-word; }
-    .feed-item .body .when{ font-size:.66rem; color:var(--faint); margin-top:3px; }
-    .feed-item .photo{ display:block; margin-top:8px; width:100%; max-height:220px; object-fit:cover;
-      border-radius:10px; border:1px solid var(--line); cursor:zoom-in; background:var(--panel); }
-    .feed-preview{ position:relative; margin:0 14px 4px; }
-    .feed-preview.hidden{ display:none; }
-    .feed-preview img{ width:100%; max-height:140px; object-fit:cover; border-radius:10px; border:1px solid var(--line); }
-    .feed-preview button{ position:absolute; top:6px; right:6px; width:26px; height:26px; border-radius:50%;
-      border:none; background:rgba(2,7,4,.7); color:#fff; cursor:pointer; font-size:1rem; line-height:1; }
     .lightbox{ position:fixed; inset:0; z-index:9800; display:none; align-items:center; justify-content:center;
       background:rgba(2,7,4,.9); padding:24px; cursor:zoom-out; }
     .lightbox.show{ display:flex; }
     .lightbox img{ max-width:100%; max-height:100%; border-radius:12px; box-shadow:var(--shadow-lg); }
-    .feed-item.shout{ background:linear-gradient(135deg, rgba(245,185,74,.16), rgba(124,92,255,.12)); border-color:rgba(245,185,74,.45); }
-    .feed-item.shout .top::before{ content:"🎉 "; }
-    .feed-item.shout .txt{ color:var(--heading); }
-    .dm-person{ display:flex; align-items:center; gap:10px; padding:10px 11px; border:1px solid var(--line); border-radius:12px;
-      background:var(--panel-2); cursor:pointer; transition:border-color var(--t); }
-    .dm-person:hover{ border-color:var(--accent-line); }
-    .dm-person .dot{ width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; border:2px solid rgba(255,255,255,.7); flex:0 0 auto; }
-    .dm-person .nm{ flex:1; font-size:.88rem; font-weight:600; color:var(--heading); }
-    .dm-person .st{ font-size:.72rem; color:var(--muted); }
-    .dm-back{ align-self:flex-start; border:none; background:transparent; color:var(--accent); cursor:pointer; font-family:inherit; font-size:.82rem; font-weight:600; padding:4px 0; }
+    /* Shared generic "nothing here yet" empty-state message, used across several panels
+       (My Day, territory editor, batch assign, checklists, audit log, safety manual, etc.) */
     .hub-empty{ text-align:center; color:var(--muted); font-size:.84rem; padding:24px 12px; }
 
     /* ---------- Status picker on the map ---------- */
@@ -760,14 +671,6 @@
     .toast .ti{ font-size:1.1rem; flex:0 0 auto; }
     .toast b{ color:var(--heading); }
 
-    /* Feeling composer chips (item 11) */
-    .feeling-row{ display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px; }
-    .feeling-row button{ font-size:1.2rem; width:40px; height:40px; border-radius:10px; border:1px solid var(--line);
-      background:var(--panel-2); cursor:pointer; transition:border-color var(--t), transform var(--t); }
-    .feeling-row button:hover{ transform:translateY(-1px); border-color:var(--accent-line); }
-    .feeling-row button.sel{ border-color:#fff; box-shadow:0 0 0 2px var(--accent); }
-    .feed-item.feeling{ background:linear-gradient(135deg, rgba(94,224,208,.12), rgba(61,169,252,.10)); border-color:var(--accent-line); }
-
     /* ===== Batch 4 ===== */
     /* Safety manual viewer (item 18) */
     .safety-doc{ margin-top:12px; }
@@ -798,14 +701,6 @@
     .modal .card-edit-actions{ display:flex; gap:8px; justify-content:space-between; margin-top:18px; flex-wrap:wrap; }
 
     /* ===== Batch 5 ===== */
-    #sproutMic.listening{ background:var(--bad); border-color:var(--bad); color:#fff; animation:pulse-mic 1.2s infinite; }
-    @keyframes pulse-mic{ 0%,100%{ box-shadow:0 0 0 0 rgba(240,106,106,.5); } 50%{ box-shadow:0 0 0 6px rgba(240,106,106,0); } }
-    .sprout-action{ margin-top:8px; padding:11px 13px; border-radius:12px; border:1px solid var(--accent-line);
-      background:var(--accent-soft); }
-    .sprout-action .sa-title{ font-weight:800; color:var(--heading); font-size:.86rem; margin-bottom:4px; }
-    .sprout-action .sa-detail{ font-size:.82rem; color:var(--text); white-space:pre-wrap; }
-    .sprout-action .sa-actions{ display:flex; gap:8px; margin-top:10px; }
-    .sprout-action .sa-actions button{ padding:7px 13px; font-size:.82rem; min-height:auto; }
     .identify-loading{ display:flex; align-items:center; gap:8px; color:var(--muted); font-size:.86rem; }
 
     /* Checklist photo proof */
@@ -932,16 +827,6 @@
     .game-result.pass{ background:rgba(61,220,151,.14); color:var(--good); }
     .game-result.fail{ background:rgba(240,106,106,.14); color:var(--bad); }
 
-    /* Reactions + mentions */
-    .rx-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-    .rx-chip{ display:inline-flex; align-items:center; gap:3px; font-size:.78rem; padding:3px 8px; border-radius:var(--radius-pill);
-      border:1px solid var(--line); background:var(--panel-2); color:var(--text); cursor:pointer; }
-    .rx-chip.mine{ border-color:var(--accent-line); background:var(--accent-soft); color:var(--heading); }
-    .rx-add{ font-size:.85rem; padding:2px 9px; border-radius:var(--radius-pill); border:1px dashed var(--line);
-      background:none; color:var(--muted); cursor:pointer; }
-    .rx-add:hover{ border-color:var(--accent-line); color:var(--accent); }
-    .mention{ color:var(--accent); font-weight:700; }
-
     /* Next-level UI */
     .tl-row{ display:flex; gap:10px; padding:7px 0; border-bottom:1px solid var(--line-soft); }
     .tl-row:last-child{ border-bottom:none; }
@@ -957,7 +842,6 @@
     .reminder-row{ font-size:.82rem; color:var(--text); padding:7px 9px; border-radius:9px; background:var(--panel-2);
       border:1px solid var(--line); margin-top:6px; cursor:pointer; }
     .reminder-row:hover{ border-color:var(--accent-line); }
-    .ref-store{ color:var(--accent); font-weight:700; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
 
     /* Onboarding tour */
     .tour-back{ position:fixed; inset:0; z-index:9600; background:rgba(4,8,16,.78); backdrop-filter:blur(6px);
@@ -1207,10 +1091,6 @@
               <div id="spTimeline" style="margin-top:8px;"></div>
             </div>
 
-            <div id="spActionRow" class="hidden" style="display:flex;gap:8px;margin-top:14px;">
-              <button id="btnHandoff" class="btn btn-ghost" type="button" style="flex:1;padding:7px 10px;font-size:.78rem;min-height:auto;">🤝 Hand off</button>
-              <button id="btnShareReport" class="btn btn-ghost" type="button" style="flex:1;padding:7px 10px;font-size:.78rem;min-height:auto;">📤 Report</button>
-            </div>
           </aside>
         </div>
       </section>
@@ -1703,17 +1583,6 @@
     </div>
   </div></div>
 
-  <div id="alertEditor" class="modal-back"><div class="modal">
-    <h3>🚨 Alert your team</h3>
-    <div class="latin" id="alertScopeLabel">Sends a notice to everyone in your district.</div>
-    <div class="fld"><label class="field-label" for="alertText">Message</label>
-      <textarea id="alertText" placeholder="e.g. Truck is running 2 hours late today"></textarea></div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" data-close="alertEditor" type="button">Cancel</button>
-      <button id="alertSend" class="btn btn-primary" type="button">Send alert</button>
-    </div>
-  </div></div>
-
   <div id="bannerEditor" class="modal-back"><div class="modal">
     <h3>📢 Post a team notice</h3>
     <div class="latin">Shows as a banner at the top of the app for everyone, until a manager removes it.</div>
@@ -1732,23 +1601,6 @@
     </div>
   </div></div>
 
-  <div id="feelingEditor" class="modal-back"><div class="modal">
-    <h3>How are you feeling?</h3>
-    <div class="latin">Posts to the feed as: "<b id="feelingPreviewName">You</b> is feeling <span id="feelingPreviewEmoji">🙂</span> <span id="feelingPreviewWord">…</span>, because …"</div>
-    <div class="fld">
-      <label class="field-label">Pick an emoji</label>
-      <div id="feelingEmojiGrid" class="feeling-row"></div>
-    </div>
-    <div class="fld"><label class="field-label" for="feelingWord">Feeling (one word)</label>
-      <input id="feelingWord" type="text" placeholder="e.g. great, tired, motivated" /></div>
-    <div class="fld"><label class="field-label" for="feelingWhy">Because…</label>
-      <textarea id="feelingWhy" placeholder="e.g. we crushed the Aurora reset today"></textarea></div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" data-close="feelingEditor" type="button">Cancel</button>
-      <button id="feelingPost" class="btn btn-primary" type="button">Post feeling</button>
-    </div>
-  </div></div>
-
   <div id="wxModal" class="modal-back"><div class="modal">
     <h3 id="wxTitle">Forecast</h3>
     <div class="latin" id="wxSub">Multi-day outlook near your stores.</div>
@@ -1759,22 +1611,6 @@
   <div id="toastStack"></div>
 
   <div id="photoLightbox" class="lightbox"><img id="lightboxImg" alt="" /></div>
-
-  <div id="shoutEditor" class="modal-back"><div class="modal">
-    <h3>🎉 Give a shout-out</h3>
-    <div class="latin">Recognize a teammate for great work — it posts to the feed.</div>
-    <div class="fld picker-wrap"><label class="field-label" for="shoutWhoInput">Teammate</label>
-      <input id="shoutWhoInput" type="text" autocomplete="off" placeholder="Search teammate by name, role, or district…" />
-      <div id="shoutWhoResults" class="gs-dropdown"></div>
-      <select id="shoutWho" class="hidden"></select>
-    </div>
-    <div class="fld"><label class="field-label" for="shoutMsg">What did they do?</label>
-      <textarea id="shoutMsg" placeholder="e.g. crushed the Aurora reset and helped me catch a pest issue"></textarea></div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" data-close="shoutEditor" type="button">Cancel</button>
-      <button id="shoutSend" class="btn btn-primary" type="button">Post shout-out</button>
-    </div>
-  </div></div>
 
   <div id="assignEditor" class="modal-back"><div class="modal">
     <h3>Assign store</h3>
@@ -1892,83 +1728,6 @@
     </button>
   </nav>
 
-  <button id="hubFab" class="sprout-fab" aria-label="Open the team hub">💬<span id="hubBadge" class="hub-badge hidden"></span></button>
-  <div id="hubPanel" class="sprout-panel hub-panel" role="dialog" aria-label="Team hub">
-    <div class="sprout-head">
-      <div class="avatar" id="hubAvatar">🙂</div>
-      <div class="who"><div class="name">Hampshire Farms</div><div class="status" id="hubSubtitle">Team hub</div></div>
-      <button id="hubClose" aria-label="Close">×</button>
-    </div>
-
-    <div class="hub-tabs">
-      <button class="hub-tab active" data-hub="feed" type="button">📣 Feed</button>
-      <button class="hub-tab" data-hub="chat" type="button">💬 Team</button>
-      <button class="hub-tab" data-hub="dms" type="button">✉ DMs</button>
-      <button class="hub-tab" data-hub="ask" type="button">🌱 Ask</button>
-    </div>
-
-    <!-- FEED -->
-    <div id="hub-feed" class="hub-view">
-      <button id="btnWeeklyDigest" class="btn btn-ghost hidden" type="button" style="margin:0 0 8px;padding:7px 12px;font-size:.8rem;min-height:auto;width:100%;">🌱 Post weekly digest to feed</button>
-      <div id="feedLog" class="hub-log"></div>
-      <div id="feedPreview" class="feed-preview hidden">
-        <img id="feedPreviewImg" alt="" />
-        <button id="feedPreviewClear" type="button" aria-label="Remove photo">×</button>
-      </div>
-      <div id="feedReadOnlyNote" class="hidden" style="padding:10px 14px;font-size:.78rem;color:var(--muted);text-align:center;border-top:1px solid var(--line-soft);">
-        📣 This feed is for important updates from management.
-      </div>
-      <div id="feedComposer" class="hub-input">
-        <input id="feedPhoto" type="file" accept="image/*" capture="environment" class="hidden" />
-        <button id="feedShoutBtn" class="btn btn-ghost" type="button" title="Give a shout-out" style="flex:0 0 auto;padding:10px 12px;">🎉</button>
-        <button id="feedFeelingBtn" class="btn btn-ghost" type="button" title="Post a feeling" style="flex:0 0 auto;padding:10px 12px;">😊</button>
-        <button id="feedPhotoBtn" class="btn btn-ghost" type="button" title="Add a photo" style="flex:0 0 auto;padding:10px 12px;">📷</button>
-        <input id="feedInput" type="text" placeholder="Share an update with the team…" />
-        <button id="feedSend" class="btn btn-primary" type="button">Post</button>
-      </div>
-    </div>
-
-    <!-- TEAM CHAT -->
-    <div id="hub-chat" class="hub-view hidden">
-      <div id="chatScopeBar" style="display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;">
-        <select id="chatDistrict" style="flex:1;min-width:120px;padding:7px 10px;font-size:.85rem;"></select>
-        <button id="chatAlertBtn" class="btn btn-ghost hidden" type="button" title="Alert this team" style="padding:7px 11px;font-size:.8rem;min-height:auto;">🚨 Alert</button>
-      </div>
-      <div id="chatMembers" style="display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line-soft);"></div>
-      <div id="chatLog" class="hub-log"></div>
-      <div class="hub-input">
-        <input id="chatInput" type="text" placeholder="Message your team…" />
-        <button id="chatSend" class="btn btn-primary" type="button">Send</button>
-      </div>
-    </div>
-
-    <!-- DIRECT MESSAGES -->
-    <div id="hub-dms" class="hub-view hidden">
-      <div style="padding:8px 12px;border-bottom:1px solid var(--line-soft);">
-        <input id="dmSearch" type="search" placeholder="Search teammates by name, role, or district…" autocomplete="off" style="width:100%;" />
-      </div>
-      <div id="dmList" class="hub-log">
-        <div id="dmPeople"></div>
-      </div>
-      <div id="dmThread" class="hub-log hidden"></div>
-      <div id="dmComposer" class="hub-input hidden">
-        <input id="dmInput" type="text" placeholder="Message…" />
-        <button id="dmSend" class="btn btn-primary" type="button">Send</button>
-      </div>
-    </div>
-
-    <!-- ASK (Sprout) -->
-    <div id="hub-ask" class="hub-view hidden">
-      <div id="sproutLog" class="hub-log sprout-log"></div>
-      <div id="sproutChips" class="chips"></div>
-      <div class="hub-input">
-        <button id="sproutMic" class="btn btn-ghost hidden" type="button" title="Speak to Sprout" style="flex:0 0 auto;padding:10px 12px;">🎤</button>
-        <input id="sproutInput" type="text" placeholder="Ask Sprout Bot anything…" />
-        <button id="sproutSend" class="btn btn-primary" type="button">Send</button>
-      </div>
-    </div>
-  </div>
-
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
@@ -2025,10 +1784,6 @@ const GLOBAL_ROLES  = ["vp","director","hpa","hf","manager","admin"];
 const REGION_ROLES  = ["rmm1","rmm2","rmm"];
 /* District-scoped roles (DMs) are limited to their own district. */
 const DISTRICT_ROLES= ["dm"];
-/* Roles restricted to ONLY posting "feelings" in the feed (no text/shout/photo). */
-const FEELING_ONLY_ROLES = ["fss","dm"];
-function feedFeelingOnly(){ return FEELING_ONLY_ROLES.includes((me.role||"").toLowerCase()); }
-
 const roleOf = (rec) => (rec && rec.role ? String(rec.role).trim().toLowerCase() : "");
 /* Parse a comma/space separated list of territory numbers into a clean array of strings. */
 function parseTerrList(v){
@@ -2398,7 +2153,6 @@ function applyAdminUI(){
   // managers can post team banners (items 5 & 6)
   const pb=$("btnPostBanner"); if(pb) pb.classList.toggle("hidden", !me.isManager);
   const ex=$("btnExportCsv"); if(ex) ex.classList.toggle("hidden", !me.isManager);
-  const wd=$("btnWeeklyDigest"); if(wd) wd.classList.toggle("hidden", !me.isManager);
   const ba=$("btnBatchAssign"); if(ba) ba.classList.toggle("hidden", !me.isManager);
   const aa=$("opsAuditBtn"); if(aa){
     aa.classList.toggle("hidden", !me.isManager);
@@ -3747,7 +3501,7 @@ function uidForUsername(username){ return "u-"+(username||"anon").toString().toL
 function rosterPeople(){
   return (TEAM_USERS||[]).map(u=>{
     const uid=uidForUsername(u.username);
-    const live=(hub.dmPeers||{})[uid];
+    const live=(presenceData||{})[uid];
     return {
       uid, username:u.username, name:u.name||u.username, role:(u.role||""),
       region:u.region||"", district:u.district||"",
@@ -4034,50 +3788,6 @@ function defaultDayLine(f){
 function initTodayTools(){
   const o=$("btnOptimizeRoute"); if(o) o.addEventListener("click", optimizeRoute);
   const s=$("btnDaySummary"); if(s) s.addEventListener("click", summarizeDay);
-}
-
-/* ---------- Weekly digest (manager posts a summary to the feed) ---------- */
-async function postWeeklyDigest(){
-  if(!requireManager("post the weekly digest")) return;
-  if(!db){ alert("The digest needs the database connection."); return; }
-  const ids=Object.keys(stores);
-  const total=ids.length;
-  const done=ids.filter(id=>completion(stores[id])>=1).length;
-  /* completion by district */
-  const byDist={};
-  ids.forEach(id=>{ const t=String(stores[id].territory||"?"); byDist[t]=byDist[t]||{t:0,d:0}; byDist[t].t++; if(completion(stores[id])>=1) byDist[t].d++; });
-  const distLines=Object.keys(byDist).sort().map(t=>`District ${t}: ${Math.round(byDist[t].d/byDist[t].t*100)}%`);
-  let openIssues=0; Object.values(storeIssues||{}).forEach(m=>{ openIssues+=Object.keys(m||{}).length; });
-  const facts={ weekOf:weekKey(), totalStores:total, completed:done, overallPct:total?Math.round(done/total*100):0, byDistrict:distLines, openIssues };
-
-  $("btnWeeklyDigest").disabled=true;
-  let text;
-  try{
-    const res=await fetch("https://api.anthropic.com/v1/messages",{
-      method:"POST", headers:{ "Content-Type":"application/json" },
-      body:JSON.stringify({
-        model:"claude-sonnet-4-20250514", max_tokens:400,
-        system:"You are Sprout Bot writing a brief, upbeat weekly team digest for a Home Depot houseplant-area merchandising team. 3-4 sentences. Mention overall completion, call out the strongest district, and note open issues if any. Friendly and motivating. No markdown headers or bullet lists.",
-        messages:[{ role:"user", content:"Weekly facts: "+JSON.stringify(facts) }]
-      })
-    });
-    if(!res.ok) throw new Error("API "+res.status);
-    const data=await res.json();
-    text=(data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n").trim();
-  }catch(e){
-    console.warn("digest fell back to local:",e);
-    text=`Weekly digest (${facts.weekOf}): ${facts.overallPct}% of ${total} stores complete (${done} done). `+
-      (distLines.length?`By district — ${distLines.join(", ")}. `:"")+
-      (openIssues?`${openIssues} open issue${openIssues===1?"":"s"} to close out.`:`No open issues — great work!`);
-  }
-  const node=push(ref(db,"feed"));
-  set(node, { uid:me.uid, name:"Sprout Bot", emoji:"🌱", color:"#5ee0d0", text:"📊 "+text, kind:"post", ts:Date.now() })
-    .catch(err=>{ console.error(err); alert("Couldn't post the digest."); });
-  $("btnWeeklyDigest").disabled=false;
-  showToast("Weekly digest posted to the feed","🌱");
-}
-function initWeeklyDigest(){
-  const b=$("btnWeeklyDigest"); if(b) b.addEventListener("click", postWeeklyDigest);
 }
 
 /* ---------- Completion history + trend sparkline ---------- */
@@ -4749,7 +4459,7 @@ function saveSprite(){
 /* ============================================================
    LIVE LOCATION / PRESENCE  (team-wide, via Firebase)
    ============================================================ */
-let geoWatchId=null, presenceRef=null, lastPos=null, presenceMarkers={}, presenceLayer=null, presenceOn=false;
+let geoWatchId=null, presenceRef=null, lastPos=null, presenceMarkers={}, presenceLayer=null, presenceOn=false, presenceData={};
 const PRESENCE_STALE_MS = 30*60*1000;   // hide users not seen in 30 min
 
 function presenceIcon(p, isMe){
@@ -4802,7 +4512,10 @@ function renderPresence(val){
 }
 function watchPresence(){
   if(!db) return;
-  onValue(ref(db,"presence"), snap=> renderPresence(snap.val()||{}), err=>console.error("presence read:",err));
+  onValue(ref(db,"presence"), snap=>{
+    presenceData=snap.val()||{};
+    renderPresence(presenceData);
+  }, err=>console.error("presence read:",err));
 }
 function writePresence(){
   if(!db || !lastPos) return;
@@ -4958,289 +4671,6 @@ function startWeather(){
   wxTimer=setInterval(fetchWeather, 1000*60*10); // refresh every 10 min
 }
 
-/* ============================================================
-   SPROUT BOT  (local knowledge first, Claude API fallback)
-   ============================================================ */
-const sprout = { open:false, history:[] };
-
-function botPush(text, who){
-  const log=$("sproutLog");
-  const div=document.createElement("div");
-  div.className="msg "+(who==="user"?"user":"bot");
-  if(who==="user") div.textContent=text; else div.innerHTML=text;
-  log.appendChild(div); log.scrollTop=log.scrollHeight;
-  return div;
-}
-function botTyping(){
-  const log=$("sproutLog");
-  const div=document.createElement("div");
-  div.className="msg bot"; div.innerHTML='<span class="typing"><span></span><span></span><span></span></span>';
-  log.appendChild(div); log.scrollTop=log.scrollHeight;
-  return div;
-}
-
-function localAnswer(qRaw){
-  const q=qRaw.toLowerCase().trim();
-
-  // Weather / time
-  if(q.includes("weather")||q.includes("temperature")||q.includes("forecast")||q.includes("rain")){
-    const t=$("homeTemp").textContent, c=$("homeCond").textContent, l=$("weatherLab").textContent;
-    if(t && t!=="—" && t!=="Loading…") return `Right now near your stores: <b>${esc(l)}</b>, <b>${esc(t)}</b> (${esc(c)}). The Map home page keeps this live.`;
-  }
-  if(q.includes("time")&&(q.includes("local")||q.includes("what"))){
-    return `Local time is <b>${esc($("homeTime").textContent)}</b> — ${esc($("homeDate").textContent)}. See it any time on the Map home page.`;
-  }
-
-  for(const p of HOUSEPLANTS.concat(PERENNIALS)){
-    if(p.commonName && q.includes(p.commonName.toLowerCase())){
-      const bits=[];
-      if(p.light) bits.push(`<b>Light:</b> ${esc(p.light)}`);
-      if(p.water) bits.push(`<b>Water:</b> ${esc(p.water)}`);
-      if(p.humidity) bits.push(`<b>Humidity:</b> ${esc(p.humidity)}`);
-      if(p.temp) bits.push(`<b>Temp:</b> ${esc(p.temp)}`);
-      if(p.toxicity) bits.push(`<b>Toxicity:</b> ${esc(p.toxicity)}`);
-      if(p.tips) bits.push(`<b>Tips:</b> ${esc(p.tips)}`);
-      if(bits.length) return `Here's the care info for <b>${esc(p.commonName)}</b>:<br>`+bits.join("<br>");
-    }
-  }
-  for(const p of PESTS){
-    if(p.commonName && q.includes(p.commonName.toLowerCase())){
-      const bits=[];
-      if(p.identification) bits.push(`<b>ID:</b> ${esc(p.identification)}`);
-      if(p.prevention) bits.push(`<b>Prevention:</b> ${esc(p.prevention)}`);
-      if(p.treatment) bits.push(`<b>Treatment:</b> ${esc(p.treatment)}`);
-      if(bits.length) return `On <b>${esc(p.commonName)}</b>:<br>`+bits.join("<br>");
-    }
-  }
-  if(q.includes("sku")||/\d{3,}/.test(q)){
-    const hit=skuData.find(s=> q.includes((s.name||"").toLowerCase()) || normSku(q).includes(normSku(s.sku)) && normSku(s.sku).length>=4);
-    if(hit) return `<b>${esc(hit.name)}</b><br>SKU: ${esc(hit.sku)} · Sent in: ${esc(hit.sentIn)} · Year: ${esc(hit.yearSent)}`;
-  }
-  if(q.includes("guideline")||((q.includes("cold")||q.includes("pest"))&&(q.includes("damage")||q.includes("claim")))){
-    if(q.includes("hf")&&guidelines.hf) return `<b>HF Guidelines</b><br>${esc(guidelines.hf).replace(/\n/g,"<br>")}`;
-    if(q.includes("hpa")&&guidelines.hpa) return `<b>HPA Guidelines</b><br>${esc(guidelines.hpa).replace(/\n/g,"<br>")}`;
-    return "You'll find the full <b>HPA Guidelines</b> and <b>HF Guidelines</b> under the <b>Store Ops</b> tab. Ask me \"show HF guidelines\" or \"show HPA guidelines\" to see them here.";
-  }
-  if(q.includes("checklist")||q.includes("complete")||q.includes("watered")||q.includes("watering")){
-    const total=Object.keys(stores).length;
-    if(total){
-      const done=Object.values(stores).filter(s=>completion(s)>=1).length;
-      const items=checklist.length;
-      return `The shared checklist has <b>${items}</b> item${items===1?"":"s"}. <b>${done} of ${total}</b> store${total>1?"s":""} are 100% complete. Open the <b>Map</b> tab and pick a store to update its checklist.`;
-    }
-  }
-  if((q.includes("how many")||q.includes("list"))&&q.includes("store")){
-    const ids=Object.keys(stores);
-    if(ids.length) return `There are <b>${ids.length}</b> stores on the map: ${ids.map(i=>"#"+i).join(", ")}.`;
-  }
-  return null;
-}
-
-/* Sprout can propose ONE structured action per reply. The user must tap Confirm,
-   and the action only applies if their role permits it. Supported actions:
-   edit_guideline, add_checklist_item, add_district_task, add_store_issue. */
-function sproutSystemPrompt(){
-  const role=(me.role||"user").toUpperCase();
-  const scope=myScopeDistricts();
-  const scopeTxt = scope===null ? "all districts" : (scope.length? ("districts "+scope.join(", ")) : "no districts");
-
-  /* Live context so Sprout can answer "what's left here?", "who's nearest?", etc. */
-  const ctx=[];
-  ctx.push("Current view: "+(curView||"map")+".");
-  if(selected && stores[selected]){
-    const s=stores[selected];
-    ctx.push("Selected store: #"+s.id+" "+s.name+", "+Math.round(completion(s)*100)+"% complete, territory "+(s.territory||"?")+".");
-    if(typeof storeHasIssues==="function" && storeHasIssues(s.id)) ctx.push("This store has open issues.");
-  }
-  const mine=myAssignedStoreIds();
-  if(mine.length){
-    const done=mine.filter(id=>completion(stores[id])>=1).length;
-    ctx.push("The user has "+mine.length+" assigned stores, "+done+" complete, "+(mine.length-done)+" remaining.");
-  }
-  const totalStores=Object.keys(stores).length;
-  if(totalStores) ctx.push("There are "+totalStores+" stores total on the map.");
-
-  return [
-"You are Sprout Bot, a friendly assistant inside the HF-HPA Merchandising Hub — an internal tool for Home Depot houseplant-area field merchandising teams.",
-"Help with plant care, pest ID, merchandising, store visits, damage claims, and general questions. Keep answers concise and practical.",
-"",
-"The current user is "+(me.name||"a user")+", role "+role+", with edit scope over "+scopeTxt+".",
-"Live app context (use it to answer specific questions): "+ctx.join(" "),
-"",
-"You may PROPOSE one change when the user clearly asks you to change something in the app. You never apply changes yourself — the user must confirm, and the app enforces permissions. Only propose a change if the user is a manager-type role (VP, Director, RMM1, RMM2, HPA, HF, DM).",
-"To propose a change, end your reply with a single line starting with @@ACTION@@ followed by compact JSON. Supported actions:",
-'  {"type":"edit_guideline","key":"hpa"|"hf","text":"full new guideline text"}',
-'  {"type":"add_checklist_item","text":"item text"}            (adds to the shared store checklist)',
-'  {"type":"add_district_task","district":"3","text":"task"}   (adds a task to a district checklist)',
-'  {"type":"add_store_issue","storeId":"1851","text":"issue","date":"YYYY-MM-DD"}',
-"Put a short human sentence before the @@ACTION@@ line describing what you'll do. If the user is just asking a question, do NOT include an action line.",
-"Do not invent store numbers or districts that weren't mentioned; if unsure, ask instead of proposing."
-  ].join("\n");
-}
-async function claudeAnswer(question){
-  const system = sproutSystemPrompt();
-  const messages = sprout.history.concat([{ role:"user", content:question }]);
-  const res = await fetch("https://api.anthropic.com/v1/messages",{
-    method:"POST",
-    headers:{ "Content-Type":"application/json" },
-    body:JSON.stringify({ model:"claude-sonnet-4-20250514", max_tokens:1000, system, messages })
-  });
-  if(!res.ok) throw new Error("API "+res.status);
-  const data=await res.json();
-  const text=(data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n").trim();
-  sprout.history.push({role:"user",content:question});
-  sprout.history.push({role:"assistant",content:text});
-  if(sprout.history.length>12) sprout.history=sprout.history.slice(-12);
-  return text || "I'm not sure how to answer that one.";
-}
-
-/* Split a Sprout reply into prose + an optional proposed action. */
-function parseSproutAction(text){
-  const idx=text.indexOf("@@ACTION@@");
-  if(idx<0) return { prose:text, action:null };
-  const prose=text.slice(0,idx).trim();
-  const jsonStr=text.slice(idx+"@@ACTION@@".length).trim();
-  let action=null;
-  try{ action=JSON.parse(jsonStr); }catch(e){ try{ action=JSON.parse(jsonStr.replace(/```json|```/g,"").trim()); }catch(e2){ action=null; } }
-  return { prose, action };
-}
-
-/* Describe a proposed action in plain words + whether THIS user may do it. */
-function describeAction(a){
-  if(!a||!a.type) return null;
-  if(!me.isManager) return { ok:false, title:"Change not allowed", detail:"Only managers can make changes." };
-  switch(a.type){
-    case "edit_guideline":{
-      const k=(a.key==="hf")?"hf":"hpa";
-      return { ok:true, title:"Edit "+(k==="hpa"?"Indoor":"Outdoor")+" guidelines",
-               detail:"Replace the guideline text with:\n\n"+(a.text||"").slice(0,400)+((a.text||"").length>400?"…":"") };
-    }
-    case "add_checklist_item":
-      return { ok:true, title:"Add a store checklist item", detail:"“"+(a.text||"")+"”" };
-    case "add_district_task":{
-      const d=String(a.district||"");
-      if(!canActOnDistrict(d)) return { ok:false, title:"Out of scope", detail:"District "+d+" is outside your scope." };
-      return { ok:true, title:"Add a task to District "+d, detail:"“"+(a.text||"")+"”" };
-    }
-    case "add_store_issue":{
-      const sid=String(a.storeId||"");
-      if(!stores[sid]) return { ok:false, title:"Unknown store", detail:"Store #"+sid+" isn't on the map." };
-      return { ok:true, title:"Add an issue to store #"+sid, detail:"“"+(a.text||"")+"” ("+(a.date||todayKey())+")" };
-    }
-    default: return { ok:false, title:"Unsupported action", detail:"Sprout proposed something I can't apply." };
-  }
-}
-/* Apply a confirmed action (re-checks permission). */
-function applySproutAction(a){
-  const d=describeAction(a);
-  if(!d || !d.ok){ botPush("Sorry — I can't apply that change for your role.","bot"); return; }
-  try{
-    switch(a.type){
-      case "edit_guideline":{
-        const k=(a.key==="hf")?"hf":"hpa";
-        guidelines[k]=a.text||"";
-        if(db) set(ref(db,`guidelines/${k}`), guidelines[k]).catch(console.error);
-        notifyManagerChange(`updated the ${k==="hpa"?"Indoor":"Outdoor"} guidelines (via Sprout)`);
-        if(typeof renderGuidelines==="function") renderGuidelines();
-        break;
-      }
-      case "add_checklist_item":{
-        checklist.push({ id:nextItemId(), text:a.text||"" });
-        persistChecklist();
-        notifyManagerChange("added a checklist item (via Sprout)");
-        if(selected) renderChecklistPanel();
-        break;
-      }
-      case "add_district_task":{
-        const dist=String(a.district||"");
-        districtChecklists[dist]=districtChecklists[dist]||[];
-        districtChecklists[dist].push({ id:nextDistItemId(), text:a.text||"", done:false });
-        persistDistrict(dist);
-        notifyManagerChange(`added a task to the District ${dist} checklist (via Sprout)`, dist);
-        if(curView==="ops") renderDistrictTab();
-        break;
-      }
-      case "add_store_issue":{
-        const sid=String(a.storeId||"");
-        if(db){ const node=push(ref(db,"storeIssues/"+sid)); set(node,{ text:a.text||"", date:a.date||todayKey(), uid:me.uid, name:me.name, ts:Date.now() }).catch(console.error); }
-        break;
-      }
-    }
-    botPush("✅ Done — I've applied that change.","bot");
-  }catch(e){ console.error(e); botPush("Something went wrong applying that change.","bot"); }
-}
-/* Render a confirm card under Sprout's reply. */
-function renderSproutAction(a){
-  const d=describeAction(a);
-  if(!d) return;
-  const log=$("sproutLog");
-  const wrap=document.createElement("div"); wrap.className="msg bot"; wrap.style.maxWidth="92%";
-  if(!d.ok){
-    wrap.innerHTML=`<div class="sprout-action"><div class="sa-title">⛔ ${esc(d.title)}</div><div class="sa-detail">${esc(d.detail)}</div></div>`;
-    log.appendChild(wrap); log.scrollTop=log.scrollHeight; return;
-  }
-  wrap.innerHTML=`<div class="sprout-action">
-    <div class="sa-title">Proposed: ${esc(d.title)}</div>
-    <div class="sa-detail">${esc(d.detail)}</div>
-    <div class="sa-actions">
-      <button class="btn btn-primary" data-sa-confirm type="button">Confirm</button>
-      <button class="btn btn-ghost" data-sa-cancel type="button">Cancel</button>
-    </div>
-  </div>`;
-  const confirm=wrap.querySelector("[data-sa-confirm]");
-  const cancel=wrap.querySelector("[data-sa-cancel]");
-  confirm.addEventListener("click",()=>{ confirm.disabled=true; cancel.disabled=true; applySproutAction(a); });
-  cancel.addEventListener("click",()=>{ wrap.querySelector(".sa-actions").innerHTML='<span style="color:var(--muted);font-size:.8rem;">Cancelled.</span>'; });
-  log.appendChild(wrap); log.scrollTop=log.scrollHeight;
-}
-
-async function sproutAsk(question){
-  if(!question.trim()) return;
-  botPush(question,"user");
-  $("sproutInput").value="";
-  $("sproutChips").innerHTML="";
-
-  /* Local answers only handle pure questions (no actions). */
-  const local=localAnswer(question);
-  if(local){ botPush(local,"bot"); return; }
-
-  const typing=botTyping();
-  try{
-    const ans=await claudeAnswer(question);
-    typing.remove();
-    const { prose, action }=parseSproutAction(ans);
-    if(prose) botPush(esc(prose).replace(/\n/g,"<br>"),"bot");
-    if(action) renderSproutAction(action);
-  }catch(e){
-    console.error(e);
-    typing.remove();
-    botPush("I couldn't reach the AI service just now. I can still answer questions about plants, pests, SKUs, store status, weather, and HPA protocols from the hub's own data — try asking about one of those.","bot");
-  }
-}
-
-/* ----- Voice-to-text for Sprout (item 20) ----- */
-let sproutRecog=null, sproutListening=false;
-function initSproutVoice(){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const mic=$("sproutMic");
-  if(!SR || !mic) return;   // unsupported browser → button stays hidden
-  mic.classList.remove("hidden");
-  sproutRecog=new SR();
-  sproutRecog.lang="en-US"; sproutRecog.interimResults=false; sproutRecog.maxAlternatives=1;
-  sproutRecog.addEventListener("result",(e)=>{
-    const t=e.results[0][0].transcript||"";
-    const input=$("sproutInput");
-    input.value=(input.value?input.value+" ":"")+t;
-    input.focus();
-  });
-  sproutRecog.addEventListener("end",()=>{ sproutListening=false; mic.classList.remove("listening"); });
-  sproutRecog.addEventListener("error",(e)=>{ sproutListening=false; mic.classList.remove("listening"); if(e.error==="not-allowed") alert("Microphone access was blocked. Allow it in your browser settings to use voice."); });
-  mic.addEventListener("click",()=>{
-    if(sproutListening){ try{ sproutRecog.stop(); }catch(e){} return; }
-    try{ sproutRecog.start(); sproutListening=true; mic.classList.add("listening"); }catch(e){ console.warn(e); }
-  });
-}
-
 /* ----- Plant identifier (item 21) ----- */
 function initIdentify(){
   const btn=$("btnIdentify"), file=$("identifyFile");
@@ -5287,9 +4717,11 @@ async function identifyPlant(dataUrl){
 }
 
 /* ============================================================
-   SOCIAL HUB — Feed, Team Chat, DMs, Ask (Sprout), Status
+   TIME + STATUS helpers
+   (The old in-app Social Hub — team feed, district chat, DMs, and the
+   Sprout chat assistant — has been removed. The onboarding tour below
+   now covers the app directly instead of routing through it.)
    ============================================================ */
-const hub = { open:false, view:"feed", dmPeers:{}, dmOpenUid:null, lastSeenFeed:0, lastSeenChat:0 };
 function fmtTime(ts){
   if(!ts) return "";
   const d=new Date(ts), now=new Date();
@@ -5297,159 +4729,7 @@ function fmtTime(ts){
   return sameDay ? d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})
                  : d.toLocaleDateString(undefined,{month:"short",day:"numeric"})+" "+d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
 }
-function dmKey(a,b){ return [a,b].sort().join("__"); }
 
-/* ----- shared bubble renderer for chat-like logs ----- */
-function renderMessages(logEl, messages){
-  logEl.innerHTML="";
-  const arr=Object.keys(messages||{}).map(k=>messages[k]).filter(Boolean).sort((a,b)=>(a.ts||0)-(b.ts||0));
-  if(!arr.length){ logEl.innerHTML='<div class="hub-empty">No messages yet. Say hello! 👋</div>'; return; }
-  arr.forEach(m=>{
-    const mine=m.uid===me.uid;
-    const el=document.createElement("div"); el.className="cmsg"+(mine?" mine":"");
-    el.innerHTML=`${mine?"":`<div class="who">${esc(m.emoji||"")} ${esc(m.name||"User")}</div>`}
-      <div class="bub">${esc(m.text||"")}</div>
-      <div class="when">${esc(fmtTime(m.ts))}</div>`;
-    logEl.appendChild(el);
-  });
-  logEl.scrollTop=logEl.scrollHeight;
-}
-
-/* ----- FEED ----- */
-function highlightMentions(text){
-  /* esc() first elsewhere; here we wrap @name tokens. Operates on already-escaped text. */
-  return text.replace(/@([A-Za-z][\w.\-]*)/g, '<span class="mention">@$1</span>');
-}
-const REACTION_EMOJIS=["👍","❤️","✅","🔥","👏","😂"];
-let feedCache={};
-function toggleReaction(postId, emoji){
-  if(!db || !postId) return;
-  const path=`feed/${postId}/reactions/${me.uid}`;
-  const cur=(feedCache[postId]&&feedCache[postId].reactions&&feedCache[postId].reactions[me.uid])||"";
-  if(cur===emoji) remove(ref(db,path)).catch(console.error);
-  else set(ref(db,path), emoji).catch(console.error);
-}
-function reactionBar(postId, reactions){
-  const counts={};
-  Object.values(reactions||{}).forEach(e=>{ counts[e]=(counts[e]||0)+1; });
-  const mine=(reactions||{})[me.uid]||"";
-  const chips=Object.keys(counts).map(e=>`<button class="rx-chip${mine===e?' mine':''}" data-rx="${esc(e)}" data-post="${esc(postId)}" type="button">${esc(e)} ${counts[e]}</button>`).join("");
-  return `<div class="rx-row">${chips}<button class="rx-add" data-rxadd="${esc(postId)}" type="button">＋</button></div>`;
-}
-let _mentionPrimed=false, _mentionSeen=0;
-function detectMentions(val){
-  const myFirst=(me.name||"").split(" ")[0].toLowerCase();
-  const myUser=(me.username||"").toLowerCase();
-  const arr=Object.values(val||{}).filter(Boolean).sort((a,b)=>(a.ts||0)-(b.ts||0));
-  if(!_mentionPrimed){ _mentionPrimed=true; _mentionSeen=arr.length?arr[arr.length-1].ts:Date.now(); return; }
-  arr.forEach(p=>{
-    if(p.ts>_mentionSeen && p.uid!==me.uid && p.text){
-      const tokens=(p.text.match(/@([A-Za-z][\w.\-]*)/g)||[]).map(t=>t.slice(1).toLowerCase());
-      if(tokens.some(t=> t===myFirst || t===myUser)){
-        showToast(`<b>${esc(p.name||"Someone")}</b> mentioned you in the feed`, "💬");
-      }
-    }
-  });
-  if(arr.length) _mentionSeen=Math.max(_mentionSeen, arr[arr.length-1].ts);
-}
-
-function renderFeed(val){
-  feedCache=val||{};
-  const log=$("feedLog"); if(!log) return;
-  const arr=Object.keys(val||{}).map(k=>({ id:k, ...val[k] })).filter(Boolean).sort((a,b)=>(b.ts||0)-(a.ts||0));
-  if(!arr.length){ log.innerHTML='<div class="hub-empty">No updates yet. Post the first one below. 📣</div>'; return; }
-  log.innerHTML="";
-  arr.forEach(p=>{
-    const isShout = p.kind==="shout";
-    const isFeeling = p.kind==="feeling";
-    const el=document.createElement("div");
-    el.className="feed-item"+(isShout?" shout":"")+(isFeeling?" feeling":"");
-
-    let bodyInner;
-    if(isFeeling){
-      const because = p.feelWhy ? `, because ${esc(p.feelWhy)}` : "";
-      bodyInner = `<div class="top">${esc(p.name||'User')}</div>
-        <div class="txt"><b>${esc(p.name||'User')}</b> is feeling ${esc(p.feelEmoji||'🙂')} <b>${esc(p.feelWord||'')}</b>${because}.</div>
-        <div class="when">${esc(fmtTime(p.ts))}</div>`;
-    } else {
-      const txt = p.text ? `<div class="txt">${linkifyRefs(highlightMentions(esc(p.text)))}</div>` : "";
-      const photo = p.photo ? `<img class="photo" src="${esc(p.photo)}" alt="photo" loading="lazy">` : "";
-      const top = isShout && p.toName
-        ? `${esc(p.name||'User')} → <b>${esc(p.toName)}</b>`
-        : `${esc(p.name||'User')}`;
-      bodyInner = `<div class="top">${top}</div>${txt}${photo}<div class="when">${esc(fmtTime(p.ts))}</div>`;
-    }
-    bodyInner += reactionBar(p.id, p.reactions);
-
-    el.innerHTML=`<div class="dot" style="background:${esc(p.color||'#3da9fc')}">${esc(p.emoji||'🙂')}</div>
-      <div class="body">${bodyInner}</div>`;
-    if(p.photo){
-      const img=el.querySelector(".photo");
-      if(img) img.addEventListener("click",()=>openLightbox(p.photo));
-    }
-    el.querySelectorAll("[data-rx]").forEach(b=> b.addEventListener("click",()=>toggleReaction(b.dataset.post, b.dataset.rx)));
-    el.querySelectorAll("[data-rxadd]").forEach(b=> b.addEventListener("click",()=>openReactionPicker(b.dataset.rxadd)));
-    wireRefClicks(el);
-    log.appendChild(el);
-  });
-}
-function openReactionPicker(postId){
-  const pick=window.prompt("React with: "+REACTION_EMOJIS.join("  ")+"\n\nType one (or paste any emoji):", "👍");
-  if(pick && pick.trim()) toggleReaction(postId, pick.trim().slice(0,4));
-}
-function postFeed(text, kind, photo){
-  if(!db) return;
-  /* Feed is management-announcements only now. */
-  if(!me.isManager){
-    alert("The feed is reserved for management updates now — ask a manager to post this.");
-    return;
-  }
-  const t=(text||"").trim();
-  if(!t && !photo) return;
-  const node=push(ref(db,"feed"));
-  const entry={ uid:me.uid, name:me.name, emoji:me.emoji, color:me.color, text:t, kind:kind||"post", ts:Date.now() };
-  if(photo) entry.photo=photo;
-  set(node, entry).catch(err=>{
-    const code=err && err.code || "";
-    console.error("post feed rejected:", code, err && err.message);
-    if(code==="PERMISSION_DENIED"){
-      alert("The database rejected this post (permission denied). Your Firebase security rules need to allow signed-in users to write — see firebase-rules.json in the setup files.");
-    } else if(photo){
-      alert("Couldn't post — the photo may be too large for the database.");
-    } else {
-      alert("Couldn't post: "+(err && err.message || "unknown error"));
-    }
-  });
-}
-let shoutWhoPicker=null;
-function openShoutEditor(){
-  if(!me.isManager){ alert("Shout-outs post to the feed, which is management-only now."); return; }
-  const sel=$("shoutWho"); sel.innerHTML="";
-  const peers=rosterPeople().filter(p=>p.uid!==me.uid);
-  if(!peers.length){
-    sel.innerHTML='<option value="">No teammates in the roster</option>';
-  } else {
-    peers.sort((a,b)=>(a.name||"").localeCompare(b.name||"")).forEach(p=>{
-      const o=document.createElement("option"); o.value=p.uid; o.textContent=`${p.emoji||"🙂"} ${p.name||"User"}`; sel.appendChild(o);
-    });
-  }
-  if(shoutWhoPicker) shoutWhoPicker.clear();
-  $("shoutMsg").value="";
-  openModal("shoutEditor");
-}
-function sendShout(){
-  if(!db) return;
-  const sel=$("shoutWho");
-  const toUid=sel.value;
-  const toName=sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent.replace(/^[^\s]+\s/,"") : "";
-  const msg=($("shoutMsg").value||"").trim();
-  if(!toUid){ alert("Pick a teammate to recognize."); return; }
-  if(!msg){ $("shoutMsg").focus(); return; }
-  const node=push(ref(db,"feed"));
-  set(node, { uid:me.uid, name:me.name, emoji:me.emoji, color:me.color,
-    kind:"shout", toUid, toName, text:msg, ts:Date.now() }).catch(console.error);
-  closeModal("shoutEditor");
-}
 /* Downscale + compress an image File to a small JPEG data URL for storage in the DB. */
 function compressImage(file, maxDim, quality){
   return new Promise((resolve, reject)=>{
@@ -5481,142 +4761,7 @@ function openLightbox(src){
   $("photoLightbox").classList.add("show");
 }
 
-/* ----- TEAM CHAT (district-scoped, item 19) ----- */
-/* Messages live under chatRooms/<district>. Which rooms a user can see:
-   global roles → all districts; RMM → their region's districts; DM → their
-   district; a regular field user → the districts of their assigned stores. */
-let chatRoom=null, chatUnsubRoom=null;
-
-function chatViewableDistricts(){
-  const scope=myScopeDistricts();
-  if(scope===null) return allDistricts();           // global
-  if(scope.length) return scope.slice();            // RMM / DM
-  /* field user: districts of stores assigned to them, else all (read-only feel) */
-  const set=new Set();
-  myAssignedStoreIds().forEach(id=>{ const t=String(stores[id]&&stores[id].territory||""); if(t) set.add(t); });
-  return set.size ? Array.from(set).sort((a,b)=>(+a||0)-(+b||0)) : allDistricts();
-}
-function populateChatDistricts(){
-  const sel=$("chatDistrict"); if(!sel) return;
-  const dists=chatViewableDistricts();
-  sel.innerHTML="";
-  if(!dists.length){ const o=document.createElement("option"); o.value=""; o.textContent="No team"; sel.appendChild(o); }
-  dists.forEach(d=>{ const o=document.createElement("option"); o.value=d; o.textContent="District "+d; sel.appendChild(o); });
-  /* default to current room if still valid, else first */
-  if(!chatRoom || !dists.includes(chatRoom)) chatRoom = dists[0] || null;
-  if(chatRoom) sel.value=chatRoom;
-  /* show the alert button only to managers who can act on this district */
-  setVis($("chatAlertBtn"), me.isManager && chatRoom && canActOnDistrict(chatRoom));
-}
-function openChatRoom(dist){
-  chatRoom=dist;
-  const log=$("chatLog"); if(log) log.innerHTML='<div class="hub-empty">Loading…</div>';
-  setVis($("chatAlertBtn"), me.isManager && chatRoom && canActOnDistrict(chatRoom));
-  renderChatMembers(dist);
-  if(db && chatRoom){
-    onValue(ref(db,"chatRooms/"+chatRoom), snap=>{
-      const val=snap.val()||{};
-      renderMessages($("chatLog"), val);
-      flagActivity(Math.max(0,...Object.values(val).map(p=>p&&p.ts||0)));
-    }, err=>console.error("chat read:",err));
-  } else if(!db){
-    if(log) log.innerHTML='<div class="hub-empty">Offline — chat needs the database.</div>';
-  }
-}
-/* Show the roster members who belong to this district. */
-function renderChatMembers(dist){
-  const box=$("chatMembers"); if(!box) return;
-  if(!dist){ box.innerHTML=""; return; }
-  const members=rosterPeople().filter(p=>{
-    const role=(p.role||"").toLowerCase();
-    if(GLOBAL_ROLES.includes(role)) return false;          // org-wide roles aren't "in" one district
-    return personDistricts(p).includes(String(dist));
-  });
-  if(!members.length){ box.innerHTML='<span class="gs-hint" style="padding:2px;">No district members listed in the roster.</span>'; return; }
-  box.innerHTML=members.sort((a,b)=>(a.name||"").localeCompare(b.name||"")).map(p=>{
-    const online=!!(hub.dmPeers||{})[p.uid];
-    return `<span class="chat-member" title="${esc(p.role.toUpperCase())}" style="display:inline-flex;align-items:center;gap:5px;font-size:.76rem;padding:3px 9px;border-radius:var(--radius-pill);background:var(--panel-2);border:1px solid var(--line);">
-      <span style="width:7px;height:7px;border-radius:50%;background:${online?'var(--good)':'var(--faint)'};"></span>
-      ${esc(p.emoji)} ${esc(p.name)}</span>`;
-  }).join("");
-}
-function sendChat(text){
-  if(!db || !text.trim() || !chatRoom) return;
-  const node=push(ref(db,"chatRooms/"+chatRoom));
-  set(node, { uid:me.uid, name:me.name, emoji:me.emoji, text:text.trim(), district:chatRoom, ts:Date.now() }).catch(console.error);
-}
-
-/* ----- DIRECT MESSAGES ----- */
-function renderDmPeople(){
-  const wrap=$("dmPeople"); if(!wrap) return;
-  const q=($("dmSearch")?.value||"").toLowerCase().trim();
-  let peers=rosterPeople().filter(p=>p.uid!==me.uid);
-  if(q){
-    peers=peers.filter(p=>
-      (p.name||"").toLowerCase().includes(q)
-      || (p.role||"").toLowerCase().includes(q)
-      || String(p.district||"").toLowerCase().includes(q)
-      || String(p.region||"").toLowerCase().includes(q));
-  }
-  if(!peers.length){ wrap.innerHTML='<div class="hub-empty">No teammates match.</div>'; return; }
-  const groups={};
-  peers.forEach(p=>{ const g=personGroupLabel(p); (groups[g]=groups[g]||[]).push(p); });
-  wrap.innerHTML = Object.keys(groups).sort().map(g=>{
-    const rows=groups[g].sort((a,b)=>(a.name||"").localeCompare(b.name||"")).map(p=>{
-      const online = !!(hub.dmPeers||{})[p.uid];
-      return `<div class="dm-person" data-uid="${esc(p.uid)}">
-        <div class="dot" style="background:${esc(p.color||'#3da9fc')}">${esc(p.emoji||'🙂')}</div>
-        <div class="nm">${esc(p.name||'User')}${p.role?` <span style="color:var(--faint);font-size:.72rem;">${esc(p.role.toUpperCase())}</span>`:''}</div>
-        <div class="st">${online?(STATUS_LABELS[p.status]||'🟢 online'):''}</div>
-      </div>`;
-    }).join("");
-    return `<div class="gs-group-label" style="padding-left:2px;">${esc(g)}</div>${rows}`;
-  }).join("");
-  $$('.dm-person', wrap).forEach(row=>{
-    row.addEventListener("click", ()=>{
-      const p=peers.find(x=>x.uid===row.dataset.uid);
-      if(p) openDmTo(p);
-    });
-  });
-}
-/* Open a DM to a roster person (ensures we have their basics even if offline). */
-function openDmTo(p){
-  if(!hub.dmPeers[p.uid]) hub.dmPeers[p.uid]={ uid:p.uid, name:p.name, emoji:p.emoji, color:p.color, status:p.status };
-  openDm(p.uid);
-}
-let dmUnsub=null;
-function openDm(uid){
-  hub.dmOpenUid=uid;
-  const peer=hub.dmPeers[uid]||{name:"User"};
-  setVis($("dmList"), false);
-  setVis($("dmThread"), true);
-  setVis($("dmComposer"), true);
-  $("hubSubtitle").textContent="DM · "+(peer.name||"User");
-  const thread=$("dmThread");
-  thread.innerHTML=`<button class="dm-back" id="dmBack" type="button">← All messages</button><div id="dmMsgs"></div>`;
-  $("dmBack").addEventListener("click", closeDm);
-  if(db){
-    const key=dmKey(me.uid, uid);
-    onValue(ref(db,"dms/"+key), snap=> renderMessages($("dmMsgs")||thread, snap.val()||{}), err=>console.error("dm read:",err));
-  }
-  setTimeout(()=>$("dmInput")?.focus(),50);
-}
-function closeDm(){
-  hub.dmOpenUid=null;
-  setVis($("dmThread"), false);
-  setVis($("dmComposer"), false);
-  setVis($("dmList"), true);
-  $("hubSubtitle").textContent="Team hub";
-  renderDmPeople();
-}
-function sendDm(text){
-  if(!db || !text.trim() || !hub.dmOpenUid) return;
-  const key=dmKey(me.uid, hub.dmOpenUid);
-  const node=push(ref(db,"dms/"+key));
-  set(node, { uid:me.uid, name:me.name, emoji:me.emoji, text:text.trim(), ts:Date.now() }).catch(console.error);
-}
-
-/* ----- STATUS ----- */
+/* ----- STATUS (shows on your map sprite) ----- */
 function openStatusEditor(){
   const grid=$("statusGrid"); grid.innerHTML="";
   STATUS_ORDER.forEach(key=>{
@@ -5638,119 +4783,11 @@ function updateStatusBtn(){
   const b=$("statusBtn"); if(!b) return;
   b.textContent = me.status ? STATUS_LABELS[me.status] : "🟢 Set status";
 }
-
-/* ----- HUB SHELL ----- */
-function switchHub(view){
-  hub.view=view;
-  ["feed","chat","dms","ask"].forEach(v=> setVis($("hub-"+v), v===view));
-  $$('.hub-tab').forEach(t=> t.classList.toggle("active", t.dataset.hub===view));
-  if(view==="dms"){ closeDm(); }
-  if(view==="ask" && !$("sproutLog").children.length){ sproutGreet(); }
-  if(view==="chat"){ populateChatDistricts(); if(chatRoom) openChatRoom(chatRoom); }
-}
-function updateHubBadge(){
-  // simple unread hint: show a dot if hub is closed (cleared when opened)
-  const badge=$("hubBadge"); if(!badge) return;
-  setVis(badge, hub._unread>0);
-  if(hub._unread>0) badge.textContent = hub._unread>9 ? "9+" : String(hub._unread);
-}
-function toggleHub(open){
-  hub.open = (open===undefined) ? !hub.open : open;
-  setVis($("hubPanel"), hub.open); $("hubPanel").classList.toggle("show", hub.open);
-  setVis($("hubFab"), !hub.open);
-  if(hub.open){
-    $("hubAvatar").textContent = me.emoji || "🙂";
-    hub._unread=0; hub._lastSeen=Date.now(); updateHubBadge();
-    switchHub(hub.view||"feed");
-  }
-}
-
-/* ----- SPROUT (Ask) — reuse existing bot logic ----- */
-function sproutGreet(){
-  botPush("Hi! I'm <b>Sprout Bot</b> 🌱 — plant care, pest ID, SKUs, store status, weather, and HPA protocols. Ask me anything.","bot");
-  const starters=["How do I handle a cold damage claim?","Care for a snake plant","What do spider mites look like?","What's the weather right now?"];
-  $("sproutChips").innerHTML="";
-  starters.forEach(s=>{ const b=document.createElement("button"); b.type="button"; b.textContent=s;
-    b.addEventListener("click",()=>sproutAsk(s)); $("sproutChips").appendChild(b); });
-}
-
-function initHub(){
-  $("hubFab").addEventListener("click",()=>toggleHub(true));
-  $("hubClose").addEventListener("click",()=>toggleHub(false));
-  $$('.hub-tab').forEach(t=> t.addEventListener("click",()=>switchHub(t.dataset.hub)));
-
-  // Feed
-  let pendingPhoto=null;
-  function clearPhoto(){ pendingPhoto=null; $("feedPhoto").value=""; setVis($("feedPreview"), false); $("feedPreviewImg").src=""; }
-  const feedSend=()=>{
-    const v=$("feedInput").value;
-    if(!v.trim() && !pendingPhoto) return;
-    postFeed(v, "post", pendingPhoto);
-    $("feedInput").value=""; clearPhoto();
-  };
-  $("feedSend").addEventListener("click", feedSend);
-  $("feedInput").addEventListener("keydown",e=>{ if(e.key==="Enter") feedSend(); });
-  $("feedPhotoBtn").addEventListener("click",()=> $("feedPhoto").click());
-  $("feedShoutBtn").addEventListener("click", openShoutEditor);
-  $("shoutSend").addEventListener("click", sendShout);
-  $("feedPhoto").addEventListener("change", async (e)=>{
-    const file=e.target.files && e.target.files[0]; if(!file) return;
-    $("feedPhotoBtn").textContent="⏳";
-    try{
-      pendingPhoto=await compressImage(file, 1000, 0.7);
-      $("feedPreviewImg").src=pendingPhoto;
-      setVis($("feedPreview"), true);
-    }catch(err){ console.error(err); alert("Couldn't read that image."); pendingPhoto=null; }
-    $("feedPhotoBtn").textContent="📷";
-  });
-  $("feedPreviewClear").addEventListener("click", clearPhoto);
+function initStatus(){
   $("photoLightbox").addEventListener("click",()=> $("photoLightbox").classList.remove("show"));
   document.addEventListener("keydown", e=>{ if(e.key==="Escape") $("photoLightbox").classList.remove("show"); });
-  // Team chat
-  const chatSend=()=>{ const v=$("chatInput").value; if(v.trim()){ sendChat(v); $("chatInput").value=""; } };
-  $("chatSend").addEventListener("click", chatSend);
-  $("chatInput").addEventListener("keydown",e=>{ if(e.key==="Enter") chatSend(); });
-  $("chatDistrict").addEventListener("change",(e)=> openChatRoom(e.target.value));
-  $("chatAlertBtn").addEventListener("click", openAlertEditor);
-  $("alertSend").addEventListener("click", sendTeamAlert);
-  // DMs
-  const dmSend=()=>{ const v=$("dmInput").value; if(v.trim()){ sendDm(v); $("dmInput").value=""; } };
-  $("dmSend").addEventListener("click", dmSend);
-  $("dmInput").addEventListener("keydown",e=>{ if(e.key==="Enter") dmSend(); });
-  const dmSearchEl=$("dmSearch"); if(dmSearchEl) dmSearchEl.addEventListener("input", renderDmPeople);
-  // Sprout
-  $("sproutSend").addEventListener("click",()=>sproutAsk($("sproutInput").value));
-  $("sproutInput").addEventListener("keydown",e=>{ if(e.key==="Enter") sproutAsk($("sproutInput").value); });
-  // Status
-  $("statusBtn").addEventListener("click", openStatusEditor);
+  const b=$("statusBtn"); if(b) b.addEventListener("click", openStatusEditor);
   updateStatusBtn();
-
-  // Live subscriptions
-  if(db){
-    onValue(ref(db,"feed"), snap=>{
-      const val=snap.val()||{};
-      renderFeed(val);
-      flagActivity(Math.max(0,...Object.values(val).map(p=>p&&p.ts||0)));
-      detectMentions(val);
-    }, err=>console.error("feed read:",err));
-    /* Team chat is district-scoped: the active room is subscribed in openChatRoom(). */
-    // DM peers come from presence (people who've appeared on the map)
-    onValue(ref(db,"presence"), snap=>{
-      const val=snap.val()||{};
-      hub.dmPeers={};
-      Object.keys(val).forEach(uid=>{ const p=val[uid]; if(p) hub.dmPeers[uid]={ uid, name:p.name, emoji:p.emoji, color:p.color, status:p.status }; });
-      if(hub.open && hub.view==="dms" && !hub.dmOpenUid) renderDmPeople();
-    }, err=>console.error("dm peers read:",err));
-  }
-}
-/* Show a badge dot when new activity arrives while the hub is closed. */
-function flagActivity(newestTs){
-  if(!newestTs) return;
-  if(hub._init===undefined){ hub._init=newestTs; return; }   // ignore the initial load
-  if(!hub.open && newestTs>(hub._lastSeen||hub._init)){
-    hub._unread=(hub._unread||0)+1;
-    updateHubBadge();
-  }
 }
 
 /* ============================================================
@@ -5891,24 +4928,32 @@ function openBannerEditor(){
   $("bannerKind").value="notice";
   $("bannerTitle").value="";
   $("bannerText").value="";
+  postingBanner=false;
+  const btn=$("bannerPost"); if(btn) btn.disabled=false;
   openModal("bannerEditor");
   setTimeout(()=>$("bannerTitle").focus(),0);
 }
+let postingBanner = false;
 function postBanner(){
+  if(postingBanner) return;   // guard against double-click / double-tap posting twice
   if(!requireManager("post a team banner")) return;
   const kind=$("bannerKind").value||"notice";
   const title=($("bannerTitle").value||"").trim();
   const text=($("bannerText").value||"").trim();
   if(!title && !text){ $("bannerTitle").focus(); return; }
+  postingBanner = true;
+  const btn=$("bannerPost"); if(btn) btn.disabled=true;
+  const done=()=>{ postingBanner=false; if(btn) btn.disabled=false; };
   if(db){
     const node=push(ref(db,"banners"));
     set(node, { kind, title, text, uid:me.uid, name:me.name, ts:Date.now() }).catch(err=>{
       console.error("banner post:",err); alert("Couldn't post the banner: "+(err&&err.message||"error"));
-    });
+    }).finally(done);
     notifyManagerChange(`posted a team ${kind==="announce"?"announcement":"notice"}: ${title||text}`);
   } else {
     banners["local-"+Date.now()]={ kind, title, text, name:me.name, ts:Date.now() };
     renderBanners();
+    done();
   }
   closeModal("bannerEditor");
 }
@@ -5928,50 +4973,6 @@ function initBanners(){
   }
 }
 
-/* ----- Feelings in the feed (item 11) ----- */
-const FEELING_EMOJIS = ["😊","😄","😎","💪","🙌","🥳","😌","🤔","😐","😴","😓","😤","😟","😞","🤒","🌱","☀️","🔥"];
-let feelingDraftEmoji = "😊";
-function buildFeelingGrid(){
-  const grid=$("feelingEmojiGrid"); grid.innerHTML="";
-  FEELING_EMOJIS.forEach(em=>{
-    const b=document.createElement("button"); b.type="button"; b.textContent=em;
-    b.classList.toggle("sel", em===feelingDraftEmoji);
-    b.addEventListener("click",()=>{ feelingDraftEmoji=em; buildFeelingGrid(); paintFeelingPreview(); });
-    grid.appendChild(b);
-  });
-}
-function paintFeelingPreview(){
-  $("feelingPreviewName").textContent = me.name || "You";
-  $("feelingPreviewEmoji").textContent = feelingDraftEmoji;
-  $("feelingPreviewWord").textContent = ($("feelingWord").value||"").trim() || "…";
-}
-function openFeelingEditor(){
-  if(!me.isManager){ alert("Feelings post to the feed, which is management-only now."); return; }
-  feelingDraftEmoji="😊";
-  $("feelingWord").value=""; $("feelingWhy").value="";
-  buildFeelingGrid(); paintFeelingPreview();
-  openModal("feelingEditor");
-  setTimeout(()=>$("feelingWord").focus(),0);
-}
-function postFeeling(){
-  const word=($("feelingWord").value||"").trim();
-  const why=($("feelingWhy").value||"").trim();
-  if(!word){ $("feelingWord").focus(); return; }
-  /* Stored as a structured feeling so renderFeed can format it consistently. */
-  if(db){
-    const node=push(ref(db,"feed"));
-    set(node, { uid:me.uid, name:me.name, emoji:me.emoji, color:me.color,
-      kind:"feeling", feelEmoji:feelingDraftEmoji, feelWord:word, feelWhy:why, ts:Date.now() })
-      .catch(err=>{ console.error("feeling post:",err); alert("Couldn't post: "+(err&&err.message||"error")); });
-  }
-  closeModal("feelingEditor");
-}
-function initFeeling(){
-  $("feedFeelingBtn").addEventListener("click", openFeelingEditor);
-  $("feelingPost").addEventListener("click", postFeeling);
-  $("feelingWord").addEventListener("input", paintFeelingPreview);
-  $("feelingWord").addEventListener("keydown",e=>{ if(e.key==="Enter") $("feelingWhy").focus(); });
-}
 
 /* ============================================================
    BATCH 3 — District checklists, team alerts, scoped chat
@@ -6111,66 +5112,6 @@ function initDistrictChecklist(){
   }
 }
 
-/* ----- Team alerts (item 12) ----- */
-/* A DM (or any scoped manager) sends an alert to their district's team.
-   Stored under teamAlerts/<district>; everyone in that district sees a toast. */
-let teamAlertSeen={}, teamAlertPrimed=false;
-function openAlertEditor(){
-  if(!requireManager("send a team alert")) return;
-  const dists=myScopeDistricts();
-  if(dists!==null && !dists.length){ alert("You don't have a district assigned, so there's no team to alert."); return; }
-  const label = dists===null ? "Sends a notice to every team."
-    : (dists.length===1 ? "Sends a notice to everyone in District "+dists[0]+"."
-       : "Sends a notice to your districts: "+dists.join(", ")+".");
-  $("alertScopeLabel").textContent=label;
-  $("alertText").value="";
-  openModal("alertEditor");
-  setTimeout(()=>$("alertText").focus(),0);
-}
-function sendTeamAlert(){
-  if(!requireManager("send a team alert")) return;
-  const msg=($("alertText").value||"").trim();
-  if(!msg){ $("alertText").focus(); return; }
-  let targets=myScopeDistricts();
-  if(targets===null) targets=allDistricts();   // global roles alert everyone
-  if(db){
-    targets.forEach(d=>{
-      const node=push(ref(db,"teamAlerts/"+d));
-      set(node, { uid:me.uid, name:me.name, text:msg, district:d, ts:Date.now() }).catch(console.error);
-    });
-  }
-  closeModal("alertEditor");
-  showToast("Alert sent to "+(targets.length===1?("District "+targets[0]):(targets.length+" districts")), "🚨");
-}
-/* Listen for alerts addressed to MY district(s). */
-function watchTeamAlerts(){
-  if(!db) return;
-  onValue(ref(db,"teamAlerts"), snap=>{
-    const val=snap.val()||{};
-    const myDists = myScopeDistricts();
-    /* A non-manager belongs to the district of the stores they're assigned, but the
-       simplest reliable signal is: show alerts for any district that contains a store
-       assigned to me, plus (for managers) my own scope. */
-    const relevant = new Set();
-    if(myDists===null){ Object.keys(val).forEach(d=>relevant.add(d)); }
-    else { myDists.forEach(d=>relevant.add(String(d))); }
-    /* Also include districts of stores assigned to me (covers regular field users). */
-    myAssignedStoreIds().forEach(id=>{ const t=String(stores[id]&&stores[id].territory||""); if(t) relevant.add(t); });
-
-    relevant.forEach(d=>{
-      const alerts=val[d]||{};
-      const arr=Object.values(alerts).filter(Boolean).sort((a,b)=>(a.ts||0)-(b.ts||0));
-      if(!teamAlertPrimed){ if(arr.length) teamAlertSeen[d]=arr[arr.length-1].ts; return; }
-      arr.forEach(a=>{
-        if(a.ts>(teamAlertSeen[d]||0) && a.uid!==me.uid){
-          showToast(`🚨 <b>${esc(a.name||"Your DM")}</b> (District ${esc(d)}): ${esc(a.text||"")}`, "🚨");
-        }
-      });
-      if(arr.length) teamAlertSeen[d]=Math.max(teamAlertSeen[d]||0, arr[arr.length-1].ts);
-    });
-    teamAlertPrimed=true;
-  }, err=>console.error("teamAlerts read:",err));
-}
 
 /* ============================================================
    BATCH 4 — Safety manual, store issues, editable Care & ID
@@ -6611,58 +5552,10 @@ function renderStoreTimeline(){
    NEXT-LEVEL FEATURES (block 2)
    ============================================================ */
 
-/* ---------- #5 Task handoff ---------- */
-function handoffStore(){
-  if(!selected) return;
-  const peers=Object.values(hub.dmPeers||{}).filter(p=>p.uid!==me.uid);
-  if(!peers.length){ alert("No teammates are online to hand off to right now."); return; }
-  const names=peers.map((p,i)=>`${i+1}. ${p.name}`).join("\n");
-  const pick=window.prompt(`Hand off store #${selected} to:\n\n${names}\n\nType a number:`, "1");
-  const idx=parseInt(pick,10)-1;
-  if(isNaN(idx)||!peers[idx]) return;
-  const note=window.prompt("Add a note (optional):","")||"";
-  const target=peers[idx];
-  if(db){
-    /* reassign + record the handoff */
-    const rec={ uid:target.uid, name:target.name, emoji:target.emoji, color:target.color, assignedBy:me.name, ts:Date.now() };
-    assignments[selected]=rec;
-    set(ref(db,"assignments/"+selected), rec).catch(console.error);
-    const node=push(ref(db,"handoffs/"+target.uid));
-    set(node,{ storeId:selected, fromName:me.name, note, ts:Date.now() }).catch(()=>{});
-    notifyManagerChange(`handed off store #${selected} to ${target.name}`, stores[selected]&&stores[selected].territory);
-    renderAssignRow(selected);
-    refreshMarker(selected);
-  }
-  showToast(`Handed off #${selected} to ${esc(target.name)}`, "🤝");
-}
-function watchHandoffs(){
-  if(!db || !me.uid) return;
-  let primed=false, seen=0;
-  onValue(ref(db,"handoffs/"+me.uid), snap=>{
-    const arr=Object.values(snap.val()||{}).filter(Boolean).sort((a,b)=>(a.ts||0)-(b.ts||0));
-    if(!primed){ primed=true; seen=arr.length?arr[arr.length-1].ts:Date.now(); return; }
-    arr.forEach(h=>{ if(h.ts>seen){ showToast(`🤝 <b>${esc(h.fromName||"A teammate")}</b> handed you store #${esc(h.storeId)}${h.note?": "+esc(h.note):""}`, "🤝"); } });
-    if(arr.length) seen=arr[arr.length-1].ts;
-  }, ()=>{});
-}
-
 /* ---------- #7 Read receipts on banners ---------- */
 function markBannerSeen(id){
   if(!db || !me.uid || !id) return;
   set(ref(db,`banners/${id}/seenBy/${me.uid}`), me.name||me.username||"user").catch(()=>{});
-}
-
-/* ---------- #8 @store / #topic linkify in feed/chat ---------- */
-function linkifyRefs(escapedText){
-  /* #1851 → tappable store ref (only if that store exists) */
-  return escapedText.replace(/#(\d{3,5})\b/g, (m, num)=> stores[num] ? `<span class="ref-store" data-refstore="${num}">#${num}</span>` : m);
-}
-function wireRefClicks(container){
-  if(!container) return;
-  container.querySelectorAll("[data-refstore]").forEach(el=> el.addEventListener("click",()=>{
-    const sid=el.dataset.refstore; showOnlyView("map");
-    setTimeout(()=>{ if(stores[sid]){ selectStore(sid); if(map&&stores[sid].lat!=null) map.setView([stores[sid].lat,stores[sid].lng], Math.max(map.getZoom(),13)); } },200);
-  }));
 }
 
 /* ---------- #9 Manager analytics dashboard ---------- */
@@ -6700,25 +5593,6 @@ function renderAnalytics(){
       <div class="an-stat"><div class="an-n">${avgT}m</div><div class="an-l">Avg on-site</div></div>
     </div>
     <div style="margin-top:10px;">${bars||'<span class="gs-hint">No district data.</span>'}</div>`;
-}
-
-/* ---------- #10 Shareable store report ---------- */
-function shareStoreReport(){
-  if(!selected) return;
-  const s=stores[selected];
-  const pct=Math.round(completion(s)*100);
-  const issues=Object.values((storeIssues||{})[selected]||{}).filter(Boolean);
-  const lines=[];
-  lines.push(`HF-HPA STORE REPORT`);
-  lines.push(`#${s.id} — ${s.name}`);
-  if(s.address) lines.push(s.address);
-  lines.push(`Territory ${s.territory||"?"} · Checklist ${pct}% complete`);
-  const lv=lastVisitText(s); if(lv) lines.push(lv);
-  if(issues.length){ lines.push(""); lines.push(`Open issues (${issues.length}):`); issues.forEach(i=>lines.push(` • ${i.text} (${i.date||""})`)); }
-  lines.push(""); lines.push(`Generated ${new Date().toLocaleString()}`);
-  const text=lines.join("\n");
-  if(navigator.share){ navigator.share({ title:`Store #${s.id} report`, text }).catch(()=>{}); }
-  else { navigator.clipboard && navigator.clipboard.writeText(text); alert("Store report copied to clipboard:\n\n"+text); }
 }
 
 /* ---------- #11 Language toggle (Sprout + key labels) ---------- */
@@ -6799,8 +5673,6 @@ async function autoTagPhoto(dataUrl){
 function initNextLevel(){
   /* buttons */
   const bind=(id,fn)=>{ const el=$(id); if(el) el.addEventListener("click",fn); };
-  bind("btnHandoff", handoffStore);
-  bind("btnShareReport", shareStoreReport);
   bind("btnSpeakBrief", speakBrief);
   bind("btnStartCampaign", startCampaign);
   /* language toggle */
@@ -6811,20 +5683,11 @@ function initNextLevel(){
   if(db){
     onValue(ref(db,"timeOnSite"), snap=>{ timeOnSiteData=snap.val()||{}; if(selected) renderStoreTimeline(); }, ()=>{});
     onValue(ref(db,"campaign"), snap=>{ campaign=snap.val()||null; renderCampaign(); }, ()=>{});
-    watchHandoffs();
   }
 }
 /* Reveal manager-only next-level buttons (called from applyAdminUI). */
 function applyNextLevelAdminUI(){
   const sc=$("btnStartCampaign"); if(sc) sc.classList.toggle("hidden", !me.isManager);
-  applyFeedRestrictions();
-}
-/* Feed is management-announcements only now — everyone can read it, only
-   managers get the composer (post/photo/shout/feeling). */
-function applyFeedRestrictions(){
-  const canPost=!!me.isManager;
-  setVis($("feedComposer"), canPost);
-  setVis($("feedReadOnlyNote"), !canPost);
 }
 
 /* ============================================================
@@ -6851,27 +5714,22 @@ function init(){
   initSkus();
   initOrders();
   initCareId();
-  initHub();
+  initStatus();            // "set your status" (shows on your map sprite)
   initBanners();   // items 5 & 6
-  initFeeling();   // item 11
   watchActivity(); // in-app manager-change toasts
   initDistrictChecklist(); // item 17
-  watchTeamAlerts();       // item 12
   initSafety();            // item 18
   initStoreIssues();       // item 10
   initDamage();            // damage claims
-  initWeeklyDigest();      // weekly digest
   initTour();              // onboarding tour
-  initNextLevel();         // geofence/handoff/campaign/analytics/voice/language
+  initNextLevel();         // campaign/analytics/language
   initCareEditing();       // item 13-care
-  initSproutVoice();       // item 20 voice-to-text
   initIdentify();          // item 21 plant identifier
   initPullToRefresh();     // pull down to refresh
   initBatchAssign();       // batch-assign stores to one person
   initAuditLog();          // manager-only audit log (Store Ops)
   initTraining();          // gamified merchandiser training tab
   assignWhoPicker = wirePersonPicker("assignWhoInput","assignWho","assignWhoResults", peopleRoster);
-  shoutWhoPicker  = wirePersonPicker("shoutWhoInput","shoutWho","shoutWhoResults", ()=> rosterPeople().filter(p=>p.uid!==me.uid));
 
   /* Load the live roster from users.csv first so roles, regions and districts
      are known before we restore a session or validate a login. If the fetch
@@ -6985,14 +5843,29 @@ function initGlobalSearch(){
   }
 }
 
-/* ---------- Onboarding tour (first run) ---------- */
+/* ============================================================
+   ONBOARDING TOUR (first run) — a single, in-depth walkthrough of
+   every part of the app. Each step is a card in #tourOverlay; Next
+   advances, Skip/​"I'll explore on my own" ends it early. The last
+   step offers to jump straight into Training.
+   ============================================================ */
 const TOUR_STEPS=[
-  { icon:"👋", title:"Welcome to the Hub", body:"This is your field merchandising home base. Here's a quick 20-second tour." },
-  { icon:"🧭", title:"Get around fast", body:"Use the bar at the bottom to jump between the Map, your day, Products, Care & ID, and Store Ops — one tap, always there." },
-  { icon:"🗺", title:"Work the map", body:"Tap a store to see its checklist, attach proof photos, log issues or damage, and see who worked it last." },
-  { icon:"📋", title:"My Day", body:"See your assigned stores nearest-first, optimize your driving route, and check the team leaderboard." },
-  { icon:"💬", title:"The hub & Sprout", body:"Tap the chat bubble for team chat, the feed, and Sprout Bot — ask it anything or snap a photo to identify a plant." },
-  { icon:"⚙️", title:"Make it yours", body:"Use the gear icon for light/dark mode and bigger text. That's it — you're ready!" }
+  { icon:"👋", title:"Welcome to HF-HPA Merchandising Hub", body:"This is your field merchandising home base — one app for the map, your daily route, product info, plant/pest care, store standards, and training. This tour walks through every part of it, section by section." },
+  { icon:"🧭", title:"Get around fast", body:"The bar at the bottom of the screen is always there: <b>Map</b>, <b>My Day</b>, <b>Product Info</b>, <b>Care & ID</b>, <b>Store Ops</b>, and <b>Training</b>. Tap any icon to jump straight to that section." },
+  { icon:"🗺", title:"The Map", body:"Your home screen. Every pin is a store, colored by how complete its checklist is. The current weather near your stores shows at the top, along with any notices a manager has posted for the team." },
+  { icon:"✅", title:"Tap a store to work it", body:"Opening a pin shows that store's shared checklist — tick off items as you go, and attach a photo as proof of a completed task. You'll also see when the store was last visited and by whom." },
+  { icon:"⚠️", title:"Issues, damage & photos", body:"From the same store panel you can log an issue, file a damage or cold/pest claim, browse that store's photo gallery, and scroll its visit timeline — all in one place." },
+  { icon:"🧑‍🤝‍🧑", title:"Assigning stores (managers)", body:"Managers can assign a store — or a whole batch of stores — to a teammate, and set up territories/districts that color the map and scope who can edit what." },
+  { icon:"🟢", title:"Your status", body:"Tap the status button to let the team know what you're doing right now (working, driving, watering, on break, etc.) — it shows on your live sprite on the map for anyone tracking team activity." },
+  { icon:"📋", title:"My Day", body:"Your assigned stores, listed nearest-first so you always know where to go next. Swipe a card for quick actions without opening the full checklist." },
+  { icon:"🧭", title:"Work smarter", body:"From My Day you can optimize your driving route across today's stores, get a short AI-written summary of how your day is shaping up, or have it read aloud to you with <b>Brief me</b>." },
+  { icon:"🎯", title:"Stay on track", body:"My Day also shows any active team campaign or goal, a trend chart of completion over time, and the team leaderboard — a quick pulse on how the week is going." },
+  { icon:"📦", title:"Product Info", body:"Look up SKUs and see order breakdowns straight from the sheets your team already works from." },
+  { icon:"🌿", title:"Care & ID", body:"Care details for houseplants and perennials, plus pest identification cards — light, water, humidity, temperature, toxicity, and treatment info, all searchable." },
+  { icon:"📸", title:"Identify a plant", body:"From Care & ID, tap <b>Identify a plant</b> to snap a photo. You'll get a best-guess ID with a confidence level, key features, and a line of basic care or treatment — always double-check before acting on it." },
+  { icon:"🛠", title:"Store Ops", body:"Indoor (HPA) and Outdoor (HF) merchandising guidelines, a shared district-level checklist, and the safety manual all live here. Managers also get an audit log of every change made in the app." },
+  { icon:"⚙️", title:"Make it yours", body:"The gear icon switches between light and dark mode and bumps up text size. The search icon finds any store, SKU, plant, or pest instantly from wherever you are in the app." },
+  { icon:"🎓", title:"One last stop — Training", body:"The Training tab is a level-up style course built from the real Merchandiser Training Manual: short lessons, quick quizzes, and a few real-world tasks to review with your supervisor. Finish it all and you're a Certified Merchandiser." }
 ];
 let _tourStep=0;
 function startTour(){
@@ -7000,85 +5873,29 @@ function startTour(){
 }
 function renderTourStep(){
   const s=TOUR_STEPS[_tourStep];
-  $("tourIcon").textContent=s.icon; $("tourTitle").textContent=s.title; $("tourBody").textContent=s.body;
-  $("tourNext").textContent = _tourStep===TOUR_STEPS.length-1 ? "Done" : "Next";
+  const last=_tourStep===TOUR_STEPS.length-1;
+  $("tourIcon").textContent=s.icon; $("tourTitle").textContent=s.title; $("tourBody").innerHTML=s.body;
+  $("tourNext").textContent = last ? "🎓 Start Training" : "Next";
+  $("tourSkip").textContent = last ? "I'll explore on my own" : "Skip";
   $("tourDots").innerHTML=TOUR_STEPS.map((_,i)=>`<span class="${i===_tourStep?'on':''}"></span>`).join("");
 }
-function endTour(){
+function endTour(goToTraining){
   $("tourOverlay").classList.add("hidden");
   try{ localStorage.setItem("hub_tour_done","1"); }catch(e){}
-  maybeStartSproutOnboarding();
+  if(goToTraining) setTimeout(()=>showOnlyView("training"), 150);
 }
 function initTour(){
   const next=$("tourNext"), skip=$("tourSkip");
-  if(next) next.addEventListener("click",()=>{ if(_tourStep>=TOUR_STEPS.length-1) endTour(); else { _tourStep++; renderTourStep(); } });
-  if(skip) skip.addEventListener("click", endTour);
+  if(next) next.addEventListener("click",()=>{
+    if(_tourStep>=TOUR_STEPS.length-1) endTour(true);
+    else { _tourStep++; renderTourStep(); }
+  });
+  if(skip) skip.addEventListener("click", ()=> endTour(false));
 }
 function maybeStartTour(){
   let done=false;
   try{ done=localStorage.getItem("hub_tour_done")==="1"; }catch(e){}
   if(!done) setTimeout(startTour, 600);
-}
-
-/* ============================================================
-   SPROUT BOT GUIDED ONBOARDING (first sign-in only)
-   Runs once per device/user right after the quick card tour closes.
-   Walks through every tab in the hub's own voice, then hands off
-   to the Training tab.
-   ============================================================ */
-const SPROUT_ONBOARDING_SCRIPT=[
-  "Hey! 👋 I'm <b>Sprout Bot</b> — I live in this chat bubble and I'll be quick. Let me show you around before you head out to your first store.",
-  "🗺 <b>Map</b> — your home base. Tap any pin to open that store's checklist, attach proof photos, log issues or damage claims, and see who's assigned there.",
-  "📋 <b>My Day</b> — your assigned stores, nearest-first. There's a route optimizer and a team leaderboard so you can see how the week's going.",
-  "📦 <b>Product Info</b> — SKU lookups and order breakdowns, straight from the sheets your team already uses.",
-  "🌿 <b>Care & ID</b> — plant and pest identification with care details. Snap a photo anywhere in the hub and I'll take a guess at what it is.",
-  "🛠 <b>Store Ops</b> — Indoor/Outdoor guidelines, the district checklist, and the safety manual all live here.",
-  "💬 This chat bubble is the <b>Hub</b> — Feed for team updates and shout-outs, Team chat by district, DMs, and me, right here in Ask.",
-  "🎓 Last stop — the <b>Training</b> tab in the bottom bar. It's a level-up style course built from the actual Merchandiser Training Manual: short lessons, quick quizzes, and a few real-world tasks to do with your supervisor. Finish it all and you're a Certified Merchandiser. Ready?"
-];
-function sproutOnboardingDone(){
-  let done=false;
-  try{ done=localStorage.getItem("hub_sprout_onboarding_done")==="1"; }catch(e){}
-  return done;
-}
-function markSproutOnboardingDone(){
-  try{ localStorage.setItem("hub_sprout_onboarding_done","1"); }catch(e){}
-}
-function maybeStartSproutOnboarding(){
-  if(sproutOnboardingDone()) return;
-  setTimeout(runSproutOnboarding, 500);
-}
-function runSproutOnboarding(){
-  if(sproutOnboardingDone()) return;
-  toggleHub(true);
-  switchHub("ask");
-  const log=$("sproutLog"); if(log) log.innerHTML="";
-  $("sproutChips").innerHTML="";
-  let i=0;
-  function next(){
-    if(i>=SPROUT_ONBOARDING_SCRIPT.length){
-      markSproutOnboardingDone();
-      const box=$("sproutChips");
-      if(box){
-        box.innerHTML="";
-        const b=document.createElement("button"); b.type="button"; b.textContent="🎓 Start Training";
-        b.addEventListener("click",()=>{ toggleHub(false); showOnlyView("training"); });
-        box.appendChild(b);
-        const b2=document.createElement("button"); b2.type="button"; b2.textContent="I'll explore on my own";
-        b2.addEventListener("click",()=>{ box.innerHTML=""; });
-        box.appendChild(b2);
-      }
-      return;
-    }
-    const typing=botTyping();
-    setTimeout(()=>{
-      typing.remove();
-      botPush(SPROUT_ONBOARDING_SCRIPT[i],"bot");
-      i++;
-      setTimeout(next, 1100);
-    }, 500);
-  }
-  next();
 }
 
 /* ============================================================
