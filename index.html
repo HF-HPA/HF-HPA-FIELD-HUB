@@ -4185,12 +4185,19 @@ async function initMap(){
   $("weekBadge").querySelector(".label").textContent="Week of "+weekKey();
 
   map=L.map("map",{zoomControl:true,scrollWheelZoom:true}).setView([42.0,-88.3],8);
-  /* Full-color street basemap (CARTO Voyager). */
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{
-    attribution:'&copy; OpenStreetMap &copy; CARTO', maxZoom:19, subdomains:"abcd"
+  /* Street basemap: OpenStreetMap (free, no API key). CARTO now requires a key. */
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom:19
   }).addTo(map);
 
   territoryLayer = L.layerGroup().addTo(map);
+
+  /* FIX: keep the map sized correctly whenever its box changes (shown, hidden, rotated),
+     and run any fit that was skipped while it was hidden. */
+  map.on("resize", ()=>{ if(pendingFit) fitToStores(); });
+  try{
+    new ResizeObserver(()=>{ if(map){ map.invalidateSize(); if(pendingFit) fitToStores(); } }).observe($("map"));
+  }catch(e){}
 
   const roster = await loadStoresCsv();
   roster.forEach(s=>{ stores[s.id]={ ...s, checked:{} }; });
@@ -4406,9 +4413,16 @@ async function loadForecast(){
   }
 }
 
+/* FIX: if the map is still hidden (0x0, e.g. behind the login screen), fitting now
+   zooms to the wrong place. Remember to fit once the map becomes visible. */
+let pendingFit=false;
 function fitToStores(){
   const pts=Object.values(stores).filter(s=>s.lat!=null&&s.lng!=null).map(s=>[s.lat,s.lng]);
-  if(pts.length && map){ try{ map.fitBounds(pts,{padding:[40,40],maxZoom:11}); }catch(e){} }
+  if(!pts.length || !map) return;
+  const sz=map.getSize();
+  if(!sz.x || !sz.y){ pendingFit=true; return; }
+  pendingFit=false;
+  try{ map.fitBounds(pts,{padding:[40,40],maxZoom:11}); }catch(e){}
 }
 
 /* ============================================================
